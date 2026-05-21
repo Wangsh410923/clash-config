@@ -5,25 +5,25 @@ log-level: info
 external-controller: :9090
 
 proxies:
-  - name: MyReality
-    type: vless
-    server: 38.190.250.72
-    port: 49387
-    uuid: 414b5a0f-f257-46e7-81bf-4dfe36cb5f0b
-    encryption: none
-    network: tcp
-    reality-opts:
-      sni: aws.amazon.com
-      public-key: VQQNra5gSY29fJ4L0MCobA1I9CucA0hRPdEkF4pgpgk
-    client-fingerprint: chrome
-    flow: xtls-rprx-vision
+- name: MyReality
+  type: vless
+  server: 38.190.250.72
+  port: 49387
+  uuid: 414b5a0f-f257-46e7-81bf-4dfe36cb5f0b
+  encryption: none
+  network: tcp
+  reality-opts:
+    sni: aws.amazon.com
+    public-key: VQQNra5gSY29fJ4L0MCobA1I9CucA0hRPdEkF4pgpgk
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
 
 proxy-groups:
-  - name: Proxy
-    type: select
-    proxies:
-      - MyReality
-      - DIRECT
+- name: Proxy
+  type: select
+  proxies:
+  - MyReality
+  - DIRECT
 
 rules:
-  - MATCH,Proxy
+- MATCH,Proxy
